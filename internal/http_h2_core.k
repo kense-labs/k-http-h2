@@ -1,4 +1,4 @@
-namespace core;
+namespace http_h2_core;
 import std;
 
 let MAX_WINDOW: i64 = 2147483647;

@@ -1,6 +1,6 @@
 namespace http_h2;
 import std;
-import .internal.core;
+import .internal.http_h2_core;
 
 struct H2Conn {
     is_client:      bool = true,
@@ -41,7 +41,7 @@ fn open_stream(conn: H2Conn&, stream_id: i64, end_stream: bool) -> H2Result {
     if conn.goaway_seen {
         return H2Result { ok: false, rc: 5, active: conn.active_streams, window: conn.send_window, .. };
     }
-    if !core::valid_parity(conn.is_client, stream_id) {
+    if !http_h2_core::valid_parity(conn.is_client, stream_id) {
         return H2Result { ok: false, rc: 1, active: conn.active_streams, window: conn.send_window, .. };
     }
     if stream_id <= conn.last_stream_id {
@@ -64,7 +64,7 @@ fn open_stream(conn: H2Conn&, stream_id: i64, end_stream: bool) -> H2Result {
 }
 
 fn update_window(conn: H2Conn&, delta: i64) -> H2Result {
-    if !core::check_window_add(conn.send_window, delta) {
+    if !http_h2_core::check_window_add(conn.send_window, delta) {
         return H2Result { ok: false, rc: 4, active: conn.active_streams, window: conn.send_window, .. };
     }
     conn.send_window += delta;
