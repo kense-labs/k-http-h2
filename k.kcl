@@ -1,6 +1,6 @@
 package {
     name = "http_h2"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0434 K 多路传输 (网络服务 / HTTP 核心)"

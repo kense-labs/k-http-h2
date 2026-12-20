@@ -26,5 +26,19 @@ fn main() {
     // 03: server push even stream IDs
     var s = http_h2::new_conn(false, 2);
     assert(http_h2::open_stream(s, 2, false).ok);
+    // diagnostic coverage
+    assert(http_h2::h2_diagnostic(0) == "ok");
+    assert(http_h2::h2_diagnostic(1) == "protocol_error_stream_parity");
+    assert(http_h2::h2_diagnostic(2) == "protocol_error_non_monotonic_stream_id");
+    assert(http_h2::h2_diagnostic(3) == "refused_stream_concurrency_limit");
+    assert(http_h2::h2_diagnostic(4) == "flow_control_window_overflow");
+    assert(http_h2::h2_diagnostic(5) == "goaway_active");
+    assert(http_h2::h2_diagnostic(99) == "unknown_h2_error");
+    assert(http_h2::h2_diagnostic(-1) == "unknown_h2_error");
+    // edge coverage
+    var c_go = http_h2::new_conn(true, 4);
+    c_go.goaway_seen = true;
+    let e5 = http_h2::open_stream(c_go, 1, false);
+    assert(!e5.ok && e5.rc == 5 && http_h2::h2_diagnostic(e5.rc) == "goaway_active");
     print("E2E OK");
 }
