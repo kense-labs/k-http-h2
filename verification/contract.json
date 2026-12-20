@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 9113 HTTP/2 流复用与流控状态机：校验客户端奇数/服务端偶数递增流 ID、并发流上限及发送窗口溢出防护。",
+  "domain": "客户端/服务端奇偶校验、流 ID 单调递增、并发上限与 WINDOW_UPDATE 2^31-1 溢出边界。",
+  "mutant": [
+    "stream_id <= conn.last_stream_id",
+    "stream_id < conn.last_stream_id"
+  ]
+}
