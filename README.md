@@ -1,6 +1,6 @@
 # k-http-h2
 
-K0434 · 多路传输 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0434 · 多路传输 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 9113 HTTP/2 流复用与流控状态机：校验客户端奇数/服务端偶数递增流 ID、并发流上限及发送窗口溢出防护。
 
@@ -11,7 +11,7 @@ RFC 9113 HTTP/2 流复用与流控状态机：校验客户端奇数/服务端偶
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import http_h2;`：
 
 ```sh
-k add kense-labs/k-http-h2 --version "^0.1.0"
+k add kense-labs/k-http-h2 --version "^0.1.1"
 k lock
 k audit
 ```
