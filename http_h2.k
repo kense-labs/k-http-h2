@@ -20,14 +20,14 @@ struct H2Result {
     window:    i64  = 0,
 }
 
-fn new_conn(is_client: bool, max_concurrent: i64) -> H2Conn {
+inline fn new_conn(is_client: bool, max_concurrent: i64) -> H2Conn {
     var mc = max_concurrent;
     if mc < 1 { mc = 1; }
     if mc > 128 { mc = 128; }
     return H2Conn { is_client: is_client, max_concurrent: mc, .. };
 }
 
-fn h2_diagnostic(rc: i64) -> const u8[:] {
+inline fn h2_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "protocol_error_stream_parity"; }
     if rc == 2 { return "protocol_error_non_monotonic_stream_id"; }
@@ -37,7 +37,7 @@ fn h2_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_h2_error";
 }
 
-fn open_stream(conn: H2Conn&, stream_id: i64, end_stream: bool) -> H2Result {
+inline fn open_stream(conn: H2Conn&, stream_id: i64, end_stream: bool) -> H2Result {
     if conn.goaway_seen {
         return H2Result { ok: false, rc: 5, active: conn.active_streams, window: conn.send_window, .. };
     }
@@ -63,7 +63,7 @@ fn open_stream(conn: H2Conn&, stream_id: i64, end_stream: bool) -> H2Result {
     };
 }
 
-fn update_window(conn: H2Conn&, delta: i64) -> H2Result {
+inline fn update_window(conn: H2Conn&, delta: i64) -> H2Result {
     if !http_h2_core::check_window_add(conn.send_window, delta) {
         return H2Result { ok: false, rc: 4, active: conn.active_streams, window: conn.send_window, .. };
     }
